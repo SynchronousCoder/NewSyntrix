@@ -1,10 +1,10 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "../animations/gsapSetup";
 import { useColorWave } from "../animations/useColorWave";
+import AnimatedButton from "../shared/AnimatedButton/AnimatedButton";
 import "./HeroSection.css";
 
 /* Three.js loads after the title has painted, so the page feels instant */
@@ -113,20 +113,12 @@ export default function HeroSection() {
           development built to captivate audiences and move businesses forward.
         </p>
 
-        <Link href="/#contact" className="hero-cta">
-          <svg
-            className="hero-cta-icon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            aria-hidden="true"
-          >
-            <circle cx="12" cy="12" r="9.5" />
-            <path d="M8.5 12h7M12.5 8.5 16 12l-3.5 3.5" />
-          </svg>
-          <span>Start A Project</span>
-        </Link>
+        <AnimatedButton
+          label="Start A Project"
+          href="/#contact"
+          variant="light-on-dark"
+          className="hero-cta"
+        />
       </div>
     </section>
   );

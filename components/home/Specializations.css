@@ -106,40 +106,9 @@
 .specialization-progress span { background: #111; }
 
 /* Button stays below the specialization list */
-.view-services {
-  display: inline-flex;
-  align-items: center;
+.view-services-cta.animated-button {
   align-self: flex-start;
-  gap: 0.35rem;
-  width: fit-content;
   margin-top: auto;
-  padding: 0;
-  background: transparent;
-  color: var(--color-text);
-  font-size: var(--font-xs);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.view-services span {
-  display: inline-block;
-  padding: 0.35rem 0.4rem;
-  border-radius: 3px;
-  background: #dedede;
-  line-height: 1.2;
-}
-
-.view-services svg {
-  display: block;
-  width: 0.85rem;
-  height: 0.85rem;
-  flex-shrink: 0;
-  background: transparent;
-  transition: transform var(--motion-fast);
-}
-
-.view-services:hover svg {
-  transform: translateX(2px);
 }
 
 @media (max-width: 700px) {

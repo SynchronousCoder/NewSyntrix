@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { projects } from "../../data/projects";
-import { useImageReveal } from "../animations/useImageReveal";
 import { useColorWave } from "../animations/useColorWave";
 import WAVE_COLORS from "../animations/waveColors";
-import "./FeaturedProjects.css";
+import AnimatedButton from "../shared/AnimatedButton/AnimatedButton";
 import RevealImage from "../animations/RevealImage";
+import "./FeaturedProjects.css";
 
 /* Home shows only the first 4; /projects shows all of them */
 const FEATURED_COUNT = 4;
@@ -17,9 +17,7 @@ export default function FeaturedProjects() {
   const containerRef = useRef(null);
   const headingRef = useRef(null);
 
-  // Removed centralized hook to avoid double animation; each image uses its own RevealImage component.
-
-  // Shared hook for colour wave on the 2-line heading
+  // Shared hook for colour wave on the heading
   useColorWave(headingRef, {
     waveWidth: 4,
     secondsPerChar: 0.09,
@@ -30,20 +28,21 @@ export default function FeaturedProjects() {
 
   return (
     <section id="work" ref={containerRef} className="section site-shell">
-      <div className="section-topline projects-heading">
+      <div className="projects-heading">
         <h2
           ref={headingRef}
           className="section-title projects-section-title"
           data-no-reveal
           data-final-color="#000000"
         >
-          Featured
-          <br />
-          Projects
+          Featured Projects
         </h2>
-        <Link className="text-link" href="/projects">
-          View More ↗
-        </Link>
+
+        <AnimatedButton
+          label="View More"
+          href="/projects"
+          className="projects-header-cta"
+        />
       </div>
 
       <div className="projects-grid">

@@ -1,0 +1,209 @@
+.animated-button {
+  --ab-bg-default: #dedede;
+  --ab-bg-hover: #000000;
+  --ab-text-default: #000000;
+  --ab-text-hover: #ffffff;
+  --ab-circle-bg-default: #000000;
+  --ab-icon-default: #ffffff;
+  --ab-icon-hover: #000000;
+  --ab-shine-color: rgba(255, 255, 255, 0.28);
+  --ab-shine-blend: normal;
+  --ab-focus-ring: var(--color-text, #111111);
+  --ab-radius: 5px;
+  --ab-font-size: clamp(0.75rem, 0.9vw, 0.875rem);
+  --ab-gap: 0.45rem;
+  --ab-pad-y: 0.35rem;
+  --ab-pad-x: 0.65rem;
+  --ab-box-min-height: 1.75rem;
+  --ab-circle-size: 1.75rem;
+  --ab-icon-size: 1.15rem;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ab-gap);
+  width: fit-content;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ab-radius);
+  background: transparent;
+  font-family: var(--font-sans, inherit);
+  font-size: var(--ab-font-size);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.animated-button[data-variant="light-on-dark"] {
+  --ab-bg-default: #000000;
+  --ab-bg-hover: #ffffff;
+  --ab-text-default: #ffffff;
+  --ab-text-hover: #000000;
+  --ab-circle-bg-default: #000000;
+  --ab-icon-default: #ffffff;
+  --ab-icon-hover: #000000;
+  --ab-shine-color: rgba(255, 255, 255, 0.24);
+  --ab-shine-blend: difference;
+}
+
+.animated-button[data-variant="accent-on-dark"] {
+  --ab-bg-default: var(--color-button-dark, #3b3b3b);
+  --ab-bg-hover: #ffffff;
+  --ab-text-default: #ffffff;
+  --ab-text-hover: #000000;
+  --ab-circle-bg-default: #000000;
+  --ab-icon-default: #ffffff;
+  --ab-icon-hover: #000000;
+  --ab-shine-color: rgba(255, 255, 255, 0.24);
+  --ab-shine-blend: difference;
+  --ab-focus-ring: #ffffff;
+}
+
+.animated-button[data-size="sm"] {
+  --ab-font-size: 0.7rem;
+  --ab-gap: 0.35rem;
+  --ab-pad-y: 0.25rem;
+  --ab-pad-x: 0.55rem;
+  --ab-box-min-height: 1.5625rem;
+  --ab-circle-size: 1.5625rem;
+  --ab-icon-size: 1rem;
+}
+
+.animated-button[data-size="lg"] {
+  --ab-font-size: var(--font-base, 1rem);
+  --ab-gap: 0.6rem;
+  --ab-pad-y: 0.45rem;
+  --ab-pad-x: 0.85rem;
+  --ab-box-min-height: 2.25rem;
+  --ab-circle-size: 2.25rem;
+  --ab-icon-size: 1.4rem;
+}
+
+.animated-button:focus-visible {
+  outline: 2px solid var(--ab-focus-ring);
+  outline-offset: 4px;
+}
+
+.animated-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.animated-button__box {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--ab-box-min-height);
+  padding: var(--ab-pad-y) var(--ab-pad-x);
+  border-radius: var(--ab-radius);
+  background-color: var(--ab-bg-default);
+  color: var(--ab-text-default);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.animated-button__shine {
+  position: absolute;
+  top: -25%;
+  bottom: -25%;
+  left: 0;
+  width: 48%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--ab-shine-color) 50%,
+    transparent 100%
+  );
+  mix-blend-mode: var(--ab-shine-blend);
+  transform: translateX(-120%) skewX(-22deg);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.animated-button__text {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.animated-button__sizer {
+  display: inline-flex;
+  align-items: center;
+  visibility: hidden;
+  white-space: pre;
+  pointer-events: none;
+}
+
+.animated-button__chars {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  white-space: pre;
+  pointer-events: none;
+}
+
+.animated-button__char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.animated-button__circle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--ab-circle-size);
+  height: var(--ab-circle-size);
+  border-radius: 50%;
+  background-color: var(--ab-circle-bg-default);
+  color: var(--ab-icon-default);
+}
+
+.animated-button__icon-ring,
+.animated-button__arrow {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ab-icon-size);
+  height: var(--ab-icon-size);
+  pointer-events: none;
+}
+
+.animated-button__icon-ring svg,
+.animated-button__arrow svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.animated-button__arrow {
+  transform-origin: 50% 50%;
+  transform: rotate(45deg);
+  will-change: transform;
+}
+
+.animated-button__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

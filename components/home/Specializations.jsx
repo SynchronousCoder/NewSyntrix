@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useRef } from "react";
 import { useServicesAccordion } from "../animations/useServicesAccordion";
 import { useImageReveal } from "../animations/useImageReveal";
+import AnimatedButton from "../shared/AnimatedButton/AnimatedButton";
 import "./Specializations.css";
 
 const specializations = [
@@ -93,23 +93,11 @@ export default function Specializations() {
             })}
           </div>
 
-          <Link href="/services" className="view-services">
-            <span>View Services</span>
-
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="12" r="9" />
-              <path d="M8 12h8" />
-              <path d="m12 8 4 4-4 4" />
-            </svg>
-          </Link>
+          <AnimatedButton
+            label="View Services"
+            href="/services"
+            className="view-services-cta"
+          />
         </div>
       </div>
     </section>

@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSmoothScroll } from "../../animations/SmoothScroll";
 import "./Navbar.css";
 
 const LINKS = [
@@ -34,7 +35,14 @@ function ArrowIcon() {
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const { stop, start } = useSmoothScroll();
   const close = () => setOpen(false);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    stop();
+    return () => start();
+  }, [open, stop, start]);
 
   return (
     <header className="navbar">
@@ -71,7 +79,7 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <ul id="navbar-menu" className="navbar-menu">
+        <ul id="navbar-menu" className="navbar-menu" data-lenis-prevent>
           {[...LINKS, CONTACT].map((link) => (
             <li key={link.label}>
               {link.href ? <Link href={link.href} onClick={close}>{link.label}</Link> : <span aria-disabled="true">{link.label}</span>}

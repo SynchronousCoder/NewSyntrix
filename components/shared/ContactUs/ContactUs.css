@@ -74,40 +74,17 @@
   line-height: 1.45;
 }
 
-.contact-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: var(--font-xs);
+.contact-cta.animated-button {
+  --ab-radius: 3px;
+  --ab-font-size: var(--font-xs);
+  --ab-gap: 0.35rem;
+  --ab-pad-y: 0.4rem;
+  --ab-pad-x: 0.55rem;
+  --ab-box-min-height: 1.65rem;
+  --ab-circle-size: 1.45rem;
+  --ab-icon-size: 1rem;
   font-weight: 600;
 }
-
-.contact-cta span {
-  padding: 0.4rem 0.55rem;
-  border-radius: 3px;
-  background: var(--color-button-dark);
-  line-height: 1.2;
-  transition:
-    background var(--motion-fast),
-    color var(--motion-fast);
-}
-
-.contact-cta svg {
-  width: 0.85rem;
-  height: 0.85rem;
-  transition: transform var(--motion-fast);
-}
-
-.contact-cta:hover span {
-  background: var(--color-accent);
-  color: #000;
-}
-
-.contact-cta:hover svg {
-  transform: translateX(2px);
-}
-
-
 
 @media (max-width: 700px) {
   .contact { min-height: 0; }

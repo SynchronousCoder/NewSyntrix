@@ -1,10 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import Lenis from "lenis";
 import { gsap, ScrollTrigger, SplitText, useGSAP } from "./gsapSetup";
-import "lenis/dist/lenis.css";
 
 const REVEAL_EASE = "expo.out";
 const TEXT_HEADINGS = "h1, h2, h3, h4, h5, h6";
@@ -18,37 +15,6 @@ const IMAGE_EXCLUSIONS =
 
 export default function MotionProvider() {
   const pathname = usePathname();
-  const lenisRef = useRef(null);
-
-  useEffect(() => {
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let lenis;
-    let tick;
-    const stop = () => {
-      if (!lenis) return;
-      lenis.off("scroll", ScrollTrigger.update);
-      gsap.ticker.remove(tick);
-      lenis.destroy();
-      lenis = undefined;
-      lenisRef.current = null;
-    };
-    const start = () => {
-      if (preference.matches || lenis) return;
-      lenis = new Lenis({ lerp: 0.09, smoothWheel: true, syncTouch: false });
-      lenisRef.current = lenis;
-      tick = (time) => lenis?.raf(time * 1000);
-      lenis.on("scroll", ScrollTrigger.update);
-      gsap.ticker.add(tick);
-      gsap.ticker.lagSmoothing(0);
-    };
-    const onPreferenceChange = () => (preference.matches ? stop() : start());
-    start();
-    preference.addEventListener("change", onPreferenceChange);
-    return () => {
-      preference.removeEventListener("change", onPreferenceChange);
-      stop();
-    };
-  }, []);
 
   useGSAP(
     () => {
@@ -372,16 +338,6 @@ export default function MotionProvider() {
         window.addEventListener("load", refresh, { once: true });
         window.addEventListener("resize", onResize);
       };
-      const routeHash = window.location.hash;
-      const resetRouteScroll = () => {
-        history.scrollRestoration = "manual";
-        if (!routeHash) {
-          lenisRef.current?.scrollTo(0, { immediate: true, force: true });
-          window.scrollTo(0, 0);
-        }
-        ScrollTrigger.clearScrollMemory("manual");
-      };
-      resetRouteScroll();
       // Wait for the new route's content and image dimensions before creating triggers.
       const initializeWhenReady = async () => {
         await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
@@ -393,14 +349,6 @@ export default function MotionProvider() {
         })));
         if (!active) return;
         initialize();
-        if (routeHash) {
-          const target = document.getElementById(decodeURIComponent(routeHash.slice(1)));
-          if (target && lenisRef.current) {
-            lenisRef.current.scrollTo(target, { immediate: true, force: true });
-          } else {
-            target?.scrollIntoView({ block: "start" });
-          }
-        }
       };
       initializeWhenReady();
       return () => {

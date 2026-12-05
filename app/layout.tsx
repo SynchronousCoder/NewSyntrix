@@ -4,6 +4,7 @@ import Navbar from "../components/layout/Navbar/Navbar";
 import Footer from "../components/layout/Footer/Footer";
 import ContactUs from "../components/shared/ContactUs/ContactUs";
 import MotionProvider from "../components/animations/MotionProvider";
+import SmoothScroll from "../components/animations/SmoothScroll";
 import "../components/animations/motion.css";
 import "./globals.css";
 
@@ -42,11 +43,13 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${dmSans.variable} ${bebasNeue.variable}`}>
       <body className="min-h-full flex flex-col">
-        <MotionProvider />
-        <Navbar />
-        {children}
-        <ContactUs />
-        <Footer />
+        <SmoothScroll>
+          <MotionProvider />
+          <Navbar />
+          {children}
+          <ContactUs />
+          <Footer />
+        </SmoothScroll>
       </body>
     </html>
   );

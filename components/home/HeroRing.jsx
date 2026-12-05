@@ -133,6 +133,7 @@ export default function HeroRing({ side, frameloop, reducedMotion }) {
   return (
     <div
       className={`hero-canvas hero-canvas--${side}${ready ? " is-ready" : ""}`}
+      data-lenis-prevent
       aria-hidden="true"
     >
       <Canvas

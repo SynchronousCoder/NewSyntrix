@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import trafficLightArtwork from "../../../public/trafficlight.png";
+import AnimatedButton from "../AnimatedButton/AnimatedButton";
 import "./ContactUs.css";
 
 export default function ContactUs() {
@@ -37,19 +37,12 @@ export default function ContactUs() {
                 Ready to make your mark? Let&apos;s talk.
               </p>
 
-              <Link href="/contact" className="contact-cta">
-                <span>Start a project</span>
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  aria-hidden="true"
-                >
-                  <circle cx="12" cy="12" r="9.5" />
-                  <path d="M8.5 12h7M12.5 8.5 16 12l-3.5 3.5" />
-                </svg>
-              </Link>
+              <AnimatedButton
+                label="Start a project"
+                href="/contact"
+                variant="accent-on-dark"
+                className="contact-cta"
+              />
             </div>
           </div>
         </div>

@@ -113,41 +113,36 @@
   letter-spacing: -0.01em;
 }
 
-.hero-cta {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+.hero-cta.animated-button {
+  --ab-radius: 0px;
+  --ab-font-size: var(--cta-font);
+  --ab-circle-size: 1.75rem;
+  --ab-icon-size: 1.65rem;
+
+  position: relative;
+  display: block;
   flex-shrink: 0;
   width: var(--cta-width);
   aspect-ratio: var(--cta-ratio);
-  padding: var(--space-3);
-  background: #000;
-  color: #fff;
-  font-size: var(--cta-font);
   font-weight: 500;
   line-height: 1;
-  transition:
-    background var(--motion-fast),
-    color var(--motion-fast);
 }
 
-.hero-cta-icon {
-  align-self: flex-end;
-  width: 1.75rem;
-  height: 1.75rem;
-  transition: transform var(--motion-fast);
+.hero-cta .animated-button__box {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: var(--space-3);
 }
 
-.hero-cta:hover {
-  background: var(--color-accent);
-  color: #000;
+.hero-cta .animated-button__circle {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  z-index: 2;
 }
-
-.hero-cta:hover .hero-cta-icon {
-  transform: translateX(2px);
-}
-
-
 
 @media (max-width: 700px) {
   .hero-stage { min-height: 18rem; }
