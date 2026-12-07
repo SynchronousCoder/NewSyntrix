@@ -26,7 +26,7 @@ const IMAGES = RAW_IMAGES.map(
 
 const RING_RADIUS = 6.35;
 const CARD_HEIGHT = 4.25;
-const CARD_ARC = .95;
+const CARD_ARC = 0.95;
 const CARD_SEGMENTS = 28;
 const ROTATION_SPEED = 0.18;
 const RING_TILT_Z = 0.24;

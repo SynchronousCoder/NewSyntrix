@@ -1,3 +1,6 @@
+const unsplash = (id) =>
+  `https://images.unsplash.com/${id}?q=80&w=1472&auto=format&fit=crop&ixlib=rb-4.1.0`;
+
 export const services = [
   {
     index: "01",
@@ -15,6 +18,11 @@ export const services = [
       "Website Development",
       "CMS Implementation",
       "Responsive Optimization",
+    ],
+    images: [
+      { src: unsplash("photo-1498050108023-c5249f4df085"), alt: "Laptop with website code" },
+      { src: unsplash("photo-1461749280684-dccba630e2f6"), alt: "Developer monitor with code" },
+      { src: unsplash("photo-1517694712202-14dd9538aa97"), alt: "Laptop on desk during development" },
     ],
     cta: "Build a website that performs",
     color: "orange",
@@ -36,6 +44,11 @@ export const services = [
       "Positioning & messaging",
       "Brand guidelines",
     ],
+    images: [
+      { src: unsplash("photo-1561070791-2526d30994b8"), alt: "Graphic design workspace" },
+      { src: unsplash("photo-1626785774573-4b799315345d"), alt: "Brand color palette" },
+      { src: unsplash("photo-1572044162444-ad60f128bdea"), alt: "Brand identity stationery" },
+    ],
     cta: "Build a brand with direction",
     color: "yellow",
   },
@@ -56,6 +69,11 @@ export const services = [
       "Integrations",
       "Workflow automation",
     ],
+    images: [
+      { src: unsplash("photo-1555066931-4365d14bab8c"), alt: "Source code on screen" },
+      { src: unsplash("photo-1551650975-87deedd944c3"), alt: "Mobile app on phone" },
+      { src: unsplash("photo-1518770660439-4636190af475"), alt: "Circuit board close-up" },
+    ],
     cta: "Build systems that scale",
     color: "purple",
   },
@@ -70,6 +88,11 @@ export const services = [
     investment: "Starting at $500 / Month",
     listTitle: "Growth Services",
     items: ["Search Engine Optimization", "Paid advertising (Meta Ads)"],
+    images: [
+      { src: unsplash("photo-1551288049-bebda4e38f71"), alt: "Analytics dashboard" },
+      { src: unsplash("photo-1460925895917-afdab827c52f"), alt: "Analytics on laptop" },
+      { src: unsplash("photo-1611162617213-7d7a39e9b1d7"), alt: "Social media marketing" },
+    ],
     cta: "Build systems that scale",
     color: "green",
   },

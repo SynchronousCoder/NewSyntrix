@@ -74,6 +74,8 @@
 
   /* One height for every home section */
   --section-min-h: max(34rem, calc(100svh - var(--navbar-h)));
+  /* Shared hero image ratio for tall page heroes (6.5% shorter than original 458/814 & 468.25/832) */
+  --page-hero-height: 458 / 761;
 
   /* Two-column system: the centre "orange line" */
   --grid-2col: repeat(2, minmax(0, 1fr));

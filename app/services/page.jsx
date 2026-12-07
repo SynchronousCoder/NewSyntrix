@@ -1,5 +1,5 @@
 import ServicesIntro from "../../components/services/ServicesIntro";
-import ServiceBlock from "../../components/services/ServiceBlock";
+import StackingServices from "../../components/services/StackingServices";
 import { services } from "../../data/services";
 import FaqAccordion from "../../components/pages/FaqAccordion";
 import CurveTransition from "../../components/shared/CurveTransition/CurveTransition";
@@ -15,10 +15,8 @@ export default function ServicesPage() {
   return (
     <main className="services-page">
       <ServicesIntro />
-      {services.map((service) => (
-        <ServiceBlock key={service.index} service={service} />
-      ))}
-      <section className="faq-section service-faq" id="faqs">
+      <StackingServices services={services} />
+      <section className="faq-section service-faq" id="faqs" data-no-reveal>
         <div>
           <span className="service-topline">05 / FAQs</span>
           <h2 className="faq-heading">Frequently Asked Questions</h2>

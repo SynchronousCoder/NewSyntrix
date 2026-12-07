@@ -1,6 +1,7 @@
-.editorial-hero { display:grid; grid-template-columns:var(--content-axis) minmax(0,1fr); gap:var(--axis-gap); min-height:min(58rem,calc(100svh - var(--navbar-h))); padding:var(--space-5) var(--page-gutter) 0; }
-.editorial-hero-media { position:relative; align-self:start; width:min(100%,29rem); overflow:hidden; border-radius:var(--radius-md); }
-.editorial-hero-media img { width:100%; height:auto; }
+.editorial-hero { display:grid; grid-template-columns:var(--content-axis) minmax(0,1fr); gap:var(--axis-gap); min-height:min(54.23rem,calc(93.5svh - var(--navbar-h))); padding:var(--space-5) var(--page-gutter) 0; }
+.editorial-hero-media { position:relative; align-self:start; width:min(100%,29rem); aspect-ratio:458 / 677; overflow:hidden; border-radius:var(--radius-md); }
+.editorial-hero-media .reveal-image { height:100%; }
+.editorial-hero-media img { width:100%; height:100%; object-fit:cover; object-position:center; }
 .editorial-image-fade { position:absolute; inset:auto 0 0; height:20%; background:linear-gradient(to bottom,transparent,#fff); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); mask-image:linear-gradient(to bottom,transparent,#000); pointer-events:none; }
 .editorial-hero-copy { min-width:0; }
 .page-header { display:grid; min-width:0; grid-template-rows:auto auto minmax(0,1fr); align-content:start; }
@@ -18,7 +19,8 @@
 .about-manifesto img { width:100%; height:auto; border-radius:var(--radius-md); }
 .about-manifesto-copy { max-width:42rem; }
 .about-manifesto-copy p { margin:2.4rem 0 0; font-size:clamp(1.2rem,2.3vw,2rem); line-height:1.1; letter-spacing:-.035em; }
-.contact-page-hero { min-height:calc(100svh - var(--navbar-h)); }
+.contact-page-hero { min-height:calc(93.5svh - var(--navbar-h)); }
+.contact-page-hero .editorial-hero-media { aspect-ratio:var(--page-hero-height, 458 / 761); }
 .contact-page-hero .page-header-description { margin-bottom:0; }
 .contact-form-section { display:grid; grid-template-columns:var(--content-axis) minmax(0,1fr); gap:var(--axis-gap); padding:var(--space-8) var(--page-gutter) clamp(6rem,12vw,12rem); border-bottom:1px solid #999; }
 .contact-form-intro { display:flex; min-height:45rem; flex-direction:column; align-items:flex-start; }

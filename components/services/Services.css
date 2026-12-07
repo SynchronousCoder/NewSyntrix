@@ -10,10 +10,9 @@
   position: relative;
   align-self: start;
   width: min(100%, 29.27rem); /* 468.25px, Figma width */
-  aspect-ratio: 468.25 / 832;
+  aspect-ratio: var(--page-hero-height, 468.25 / 778);
   overflow: hidden;
   border-radius: var(--radius-md);
-  background: var(--color-surface);
 }
 .motion-background-layer { position:absolute; inset:0; display:block; background-position:center; background-size:cover; background-repeat:no-repeat; }
 .services-intro-copy {
